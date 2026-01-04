@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Märchen-Generator</title>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Container */
+#generator {
+  position: relative;
+  width: 90vw;
+  max-width: 900px;
+  aspect-ratio: 900 / 650;
+  background: url("bilder/background.png") no-repeat center;
+  background-size: contain;
+}
+
+/* Slots */
+.slot {
+  position: absolute;
+  width: 16%;
+  height: 12%;
+  font-family: "Georgia", serif;
+  font-size: clamp(12px, 2vw, 14px);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+/* Untere Felder */
+#unten1 { top: 69%; left: 19%; }
+#unten2 { top: 69%; left: 31%; }
+#unten3 { top: 69%; left: 42%; }
+#unten4 { top: 69%; left: 53%; }
+#unten5 { top: 69%; left: 65%; }
+
+/* Button */
+#start {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  width: 22%;
+  height: 9%;
+  transform: translateX(-50%);
+  background: url("bilder/button.png") no-repeat center;
+  background-size: contain;
+  cursor: pointer;
+}
+
+#start:hover {
+  background-image: url("bilder/button-hover.png");
+}
+</style>
+</head>
+
+<body>
+
+<div id="generator">
+  <div id="unten1" class="slot"></div>
+  <div id="unten2" class="slot"></div>
+  <div id="unten3" class="slot"></div>
+  <div id="unten4" class="slot"></div>
+  <div id="unten5" class="slot"></div>
+
+  <div id="start" onclick="generieren()"></div>
+</div>
+
+<script>
+/* ========= ADJEKTIVE PRO SLOT ========= */
+
+const adj_slot1 = ["tapfere/r", "kluge/r", "mutige/r", "arme/r", "junge/r"];
+const adj_slot2 = ["böse/r", "neidische/r", "gemeine/r", "listige/r", "finstere/r"];
+const adj_slot3 = ["dunkle/r", "verwunschene/r", "verzauberte/r", "weite/r", "geheime/r"];
+const adj_slot4 = ["magische/r", "goldene/r", "geheime/r", "verfluchte/r", "leuchtende/r"];
+const adj_slot5 = ["3", "7", "13", "12", "100"]; // optional auch ohne Adjektiv
+
+/* ========= HAUPTWÖRTER ========= */
+
+const guteFiguren = [
+  "Prinzessin", "Ritter", "Brüder", "Bauer", "Fee", "Schwestern", "Tochter", "Sohn", "Kater", "Junge"
+];
+
+const boeseFiguren = [
+  "Hexe", "Drache", "Zauberer", "Riese", "König", "Stiefmutter", "Königin", "Geist", "Wolf", "Jäger"
+];
+
+const orte = [
+  "Wald", "Hexenhütte", "Berg", "Höhle", "Wiese", "Stadt", "Villa", "Burg", "Palast"
+];
+
+const magisches = [
+  "Zaubertrank", "Schlüssel", "Zauberring", "Spiegel", "Dolch", "Kugel", "Rabe", "Pferde", "Haare"
+];
+
+const zahlen = ["Tage", "Jahre", "Nächte", "Aufgaben", "Wünsche", "Räuber", "Geißlein", "Zwerge", "Frösche", "Rätsel"];
+
+/* ========= HILFSFUNKTIONEN ========= */
+
+function zufall(liste) {
+  return liste[Math.floor(Math.random() * liste.length)];
+}
+
+function kombi(adjektive, wortliste) {
+  return zufall(adjektive) + "<br>" + zufall(wortliste);
+}
+
+/* ========= GENERATOR ========= */
+
+function generieren() {
+  document.getElementById("unten1").innerHTML = kombi(adj_slot1, guteFiguren);
+  document.getElementById("unten2").innerHTML = kombi(adj_slot2, boeseFiguren);
+  document.getElementById("unten3").innerHTML = kombi(adj_slot3, orte);
+  document.getElementById("unten4").innerHTML = kombi(adj_slot4, magisches);
+  document.getElementById("unten5").innerHTML = kombi(adj_slot5, zahlen);
+}
+</script>
+
+</body>
+</html>
